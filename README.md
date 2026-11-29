@@ -44,6 +44,18 @@ reproducible with one command.
   machines the 50-trial XGBoost search did not reproduce (0.672 vs 0.677 on the old split);
   see [Reproducibility](#reproducibility).
 
+## Re-measured on one desktop (2026-11-29)
+
+Every before/after below was run on the same machine in one session (AMD Ryzen 7 9800X3D, RTX 5070 Ti 16 GB, Ollama 0.40.19); the "before" code is the original commit, checked out and run there. Details: [xtrrage_rerun_2026-11-29.md](docs/xtrrage_rerun_2026-11-29.md).
+
+| Metric | Before | After |
+|---|---|---|
+| /predict server-side time, XGBoost champion (sklearn path → fast path) | 11.87 ms | **0.49 ms (24×)** |
+| End-to-end single-record p50 / p95 | 12.32 / 14.92 ms | **1.30 / 1.52 ms** |
+| Inference log, sync → async (on the fast path) | 0.85 ms | **0.49 ms** |
+
+All model, gate, audit and drift numbers below were already produced by `dvc repro` on this desktop.
+
 ## Overview
 
 Hospitals are penalised for 30-day readmissions, and a risk score at discharge decides who

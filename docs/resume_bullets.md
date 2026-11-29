@@ -9,13 +9,15 @@ github.com/GunjanPR/03-ml-pipeline-mlops
 
 ## Final bullets (XYZ format)
 
-Written as "accomplished X, as measured by Y, by doing Z", strongest first. Every number comes
-from the README or the detailed bullets below, as measured on main on 2026-11-29.
+Written as "accomplished X, as measured by Y, by doing Z", strongest first. Every number was
+measured on one desktop, XTRRAGE (AMD Ryzen 7 9800X3D, RTX 5070 Ti 16 GB), with each before and
+after run on that same machine (re-runs of 2026-11-27 and 2026-11-29). Older laptop numbers in the
+detailed bullets below are kept for history only.
 
 - Promoted a tuned XGBoost readmission model only on a **significant ROC-AUC lift (0.677 vs 0.645, +0.031, 95% CI +0.024 to +0.039, 14,901 later encounters; stable across 5 seeds)**, by designing a paired-bootstrap champion/challenger gate on a time-ordered split in a DVC + MLflow pipeline over 101,766 encounters.
 - Caught **4 of 5 simulated data shifts within one 1,000-encounter batch, with 0/20 false alarms** (up from 0 of 5), by alarming with Evidently on drift in the model's top SHAP features and its output distribution instead of the share of drifted features.
 - Restored ROC-AUC **15% (0.590 → 0.679)** after a simulated EHR code remap, by wiring drift alerts to retraining that the gate promoted only on a significant lift (+0.090, CI +0.074 to +0.106), while it kept the champion for a recoding that barely hurt accuracy.
-- Cut single-record `/predict` server time **30× (about 21 ms → 0.70 ms; 1.39 ms end-to-end p50 on a Ryzen 7 9800X3D desktop)**, by building a fast encoder from the fitted preprocessor that switches on only after it reproduces the sklearn probabilities to 1e-9.
+- Cut single-record `/predict` server time **24× (11.87 → 0.49 ms; end-to-end p50 12.32 → 1.30 ms)** on the XGBoost champion, by building a fast encoder from the fitted preprocessor that switches on only after it reproduces the sklearn probabilities to 1e-9, plus an asynchronous inference log.
 
 ## Detailed bullets and sources
 
