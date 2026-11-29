@@ -7,6 +7,18 @@ per resume. The `Resumes/` folder has not been edited.
 SHAP, MLflow, DVC, Pandera, Evidently, FastAPI, Docker, Kubernetes, GitHub Actions |
 github.com/GunjanPR/03-ml-pipeline-mlops
 
+## Final bullets (XYZ format)
+
+Written as "accomplished X, as measured by Y, by doing Z", strongest first. Every number comes
+from the README or the detailed bullets below, as measured on main on 2026-11-29.
+
+- Promoted a tuned XGBoost readmission model only on a **significant ROC-AUC lift (0.677 vs 0.645, +0.031, 95% CI +0.024 to +0.039, 14,901 later encounters; stable across 5 seeds)**, by designing a paired-bootstrap champion/challenger gate on a time-ordered split in a DVC + MLflow pipeline over 101,766 encounters.
+- Caught **4 of 5 simulated data shifts within one 1,000-encounter batch, with 0/20 false alarms** (up from 0 of 5), by alarming with Evidently on drift in the model's top SHAP features and its output distribution instead of the share of drifted features.
+- Restored ROC-AUC **15% (0.590 → 0.679)** after a simulated EHR code remap, by wiring drift alerts to retraining that the gate promoted only on a significant lift (+0.090, CI +0.074 to +0.106), while it kept the champion for a recoding that barely hurt accuracy.
+- Cut single-record `/predict` server time **30× (about 21 ms → 0.70 ms; 1.39 ms end-to-end p50)**, by building a fast encoder from the fitted preprocessor that switches on only after it reproduces the sklearn probabilities to 1e-9.
+
+## Detailed bullets and sources
+
 1. Built an end-to-end MLOps pipeline for 30-day readmission risk on 101,766 hospital
    encounters, with DVC-versioned, Pandera-validated data, Optuna-tuned XGBoost, an MLflow
    registry and a FastAPI service on Kubernetes. `dvc repro` rebuilds every metric from
